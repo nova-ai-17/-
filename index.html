@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -15,15 +16,14 @@
 
 <style>
 :root {
-  --bg-color: #2C2D31;       /* Rich, Darker Gray Background */
-  --user-blue: #0080FF;      /* Vibrant User Blue */
-  --cyan-click: #00FFFF;     /* Pure Electric Cyan for Clicks */
-  --cyan-border: rgba(0, 255, 255, 0.25); /* Slightly transparent cyan circle */
-  --ai-bubble: #1E1F22;      /* Sleek Dark Bubble for AI */
-  --panel-bg: #1A1B1E;       /* Matching Dark Drawer Panel */
+  --bg-color: #2C2D31;
+  --user-blue: #0080FF;
+  --cyan-click: #00FFFF;
+  --cyan-border: rgba(0, 255, 255, 0.25);
+  --ai-bubble: #1E1F22;
+  --panel-bg: #1A1B1E;
 }
 
-/* Global Reset */
 * {
   box-sizing: border-box;
   margin: 0;
@@ -41,7 +41,6 @@ html, body {
   letter-spacing: -0.2px;
 }
 
-/* App Header Layout */
 header {
   position: absolute;
   top: 0;
@@ -62,7 +61,6 @@ h2 {
   letter-spacing: -0.1px;
 }
 
-/* Menu Toggle Button */
 .menu-toggle {
   position: absolute;
   left: 20px;
@@ -86,7 +84,6 @@ h2 {
   stroke: var(--cyan-click);
 }
 
-/* Left Sliding Drawer Menu */
 #sidebar {
   position: fixed;
   top: 0;
@@ -178,7 +175,97 @@ body.sidebar-open #sidebar {
   margin-top: auto;
 }
 
-/* Background Dimmer Overlay */
+/* Long-press chat menu */
+.chat-list-item {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  position: relative;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.chat-open-btn {
+  width: 100%;
+  text-align: left;
+  touch-action: pan-y;
+  -webkit-touch-callout: none;
+}
+
+.chat-context-menu {
+  background: #25262B;
+  border: 1px solid #3A3B40;
+  border-radius: 12px;
+  padding: 5px;
+}
+
+.chat-delete-option {
+  width: 100%;
+  background: transparent;
+  border: none;
+  color: #ff5555;
+  padding: 10px 12px;
+  border-radius: 8px;
+  text-align: left;
+  font-size: 14px;
+  font-family: inherit;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.chat-delete-option:active {
+  background: #3A2528;
+}
+
+/* Confirmation menu */
+.chat-confirm {
+  background: #25262B;
+  border: 1px solid #3A3B40;
+  border-radius: 12px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.chat-confirm-text {
+  color: #FFFFFF;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.chat-confirm-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.chat-confirm-actions button {
+  flex: 1;
+  padding: 11px;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.chat-confirm-yes {
+  background: #b92d36;
+  border: 1px solid #d6424b;
+  color: #FFFFFF;
+}
+
+.chat-confirm-cancel {
+  background: #2878d0;
+  border: 1px solid #398ce8;
+  color: #FFFFFF;
+}
+
+[hidden] {
+  display: none !important;
+}
+
 #overlay {
   position: fixed;
   top: 0;
@@ -198,7 +285,6 @@ body.sidebar-open #overlay {
   pointer-events: auto;
 }
 
-/* Seamless Chat Container */
 #chat {
   position: absolute;
   top: 60px;
@@ -226,7 +312,6 @@ body.sidebar-open #overlay {
   scrollbar-width: none;
 }
 
-/* Conversation Chat Bubbles */
 .bubble {
   padding: 12px 18px;
   border-radius: 20px;
@@ -251,7 +336,6 @@ body.sidebar-open #overlay {
   border-top-right-radius: 4px;
 }
 
-/* Input Area Container */
 #input-container {
   position: absolute;
   bottom: 24px;
@@ -305,18 +389,18 @@ body.sidebar-open #overlay {
   height: 24px;
   fill: none;
   stroke: #FFFFFF;
-  transform: rotate(-45deg) translate(1px, -1px); 
+  transform: rotate(-45deg) translate(1px, -1px);
   transition: stroke 0.1s ease;
 }
 
 #send-btn:active {
   border-color: var(--cyan-click);
 }
+
 #send-btn:active svg {
   stroke: var(--cyan-click);
 }
 
-/* Modal Styling */
 .modal {
   position: fixed;
   inset: 0;
@@ -340,7 +424,6 @@ body.sidebar-open #overlay {
   border: 1px solid #3A3B40;
 }
 
-/* Heading turned User Blue */
 .modal-content h3 {
   color: var(--user-blue);
   font-size: 1.2rem;
@@ -357,7 +440,6 @@ body.sidebar-open #overlay {
   outline: none;
 }
 
-/* Submit Button turned User Blue */
 .modal-content button {
   background: var(--user-blue);
   color: white;
@@ -369,7 +451,6 @@ body.sidebar-open #overlay {
   cursor: pointer;
 }
 
-/* Switch Link turned User Blue */
 #auth-toggle {
   font-size: 13px;
   color: var(--user-blue);
@@ -403,6 +484,7 @@ body.sidebar-open #overlay {
       </svg>
     </button>
   </div>
+
   <button class="menu-btn" onclick="newChat()">+ New Chat</button>
   <div class="menu-options" id="chat-list"></div>
   <button class="menu-btn logout-btn" onclick="logout()">Log Out</button>
@@ -417,7 +499,7 @@ body.sidebar-open #overlay {
 
   <button id="send-btn" onclick="send()" aria-label="Send Message Submit Button">
     <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-      <path d="M11.5003 12H5.41872M5.24634 12.7972L4.24158 15.7986C3.69128 17.4424 3.41613 18.2643 3.61353 18.7704C3.78506 19.21 4.15335 19.5432 4.6078 19.6701C5.13111 19.8161 5.92151 19.4604 7.50231 18.7491L17.5489 14.2281C19.1644 13.5011 19.9722 13.1377 20.2242 12.6274C20.444 12.1807 20.444 11.6626 20.2242 11.2159C19.9722 10.7056 19.1644 10.3422 17.5489 9.61519L7.50236 5.09422C5.92155 4.38286 5.13114 4.02718 4.60782 4.17316C4.15337 4.3001 3.78507 4.63324 3.61354 5.07287C3.41613 5.579 3.69129 6.40087 4.2416 8.04473L5.24632 11.0457C5.39424 11.4876 5.4682 11.7085 5.49753 11.9402C5.52341 12.1448 5.52342 12.3512 5.49755 12.5558C5.46821 12.7875 5.39426 13.0084 5.24634 13.5432" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M11.5003 12H5.41872M5.24634 12.7972L4.24158 15.7986C3.69128 17.4424 3.41613 18.2643 3.61353 18.7704C3.78506 19.21 4.15335 19.5432 4.6078 19.6701C5.13111 19.8161 5.92151 19.4604 4.6078 19.6701C5.13111 19.8161 5.92151 19.4604 7.50231 18.7491L17.5489 14.2281C19.1644 13.5011 19.9722 13.1377 20.2242 12.6274C20.444 12.1807 20.444 11.6626 20.2242 11.2159C19.9722 10.7056 19.1644 10.3422 17.5489 9.61519L7.50236 5.09422C5.92155 4.38286 5.13114 4.02718 4.60782 4.17316C4.15337 4.3001 3.78507 4.63324 3.61354 5.07287C3.41613 5.579 3.69129 6.40087 4.2416 8.04473L5.24632 11.0457C5.39424 11.4876 5.4682 11.7085 5.49753 11.9402C5.52341 12.1448 5.52342 12.3512 5.49755 12.5558C5.46821 12.7875 5.39426 13.0084 5.24634 13.5432" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
     </svg>
   </button>
 </div>
@@ -434,6 +516,7 @@ body.sidebar-open #overlay {
 
 <script>
 const WORKER_URL = "https://aichat.isaazizi1234.workers.dev";
+
 let token = localStorage.getItem("auth_token");
 let currentChatId = null;
 let isSignup = false;
@@ -478,6 +561,7 @@ async function handleAuth() {
   });
 
   const data = await res.json();
+
   if (data.token) {
     token = data.token;
     localStorage.setItem("auth_token", token);
@@ -494,23 +578,176 @@ function logout() {
   checkAuth();
 }
 
+/* Load chat list with long-press menu */
 async function loadChatList() {
-  const res = await fetch(WORKER_URL + "/api/chats", {
-    headers: { "Authorization": `Bearer ${token}` }
-  });
-  if (res.status === 401) return logout();
+  try {
+    const res = await fetch(WORKER_URL + "/api/chats", {
+      headers: { "Authorization": `Bearer ${token}` }
+    });
 
-  const chats = await res.json();
-  const list = document.getElementById("chat-list");
-  list.innerHTML = "";
-  chats.forEach(c => {
-    const btn = document.createElement("button");
-    btn.className = "menu-btn";
-    btn.innerText = c.title;
-    btn.onclick = () => loadChat(c.id);
-    list.appendChild(btn);
-  });
+    if (res.status === 401) return logout();
+    if (!res.ok) throw new Error("Failed to load chats");
+
+    const chats = await res.json();
+    const list = document.getElementById("chat-list");
+    list.innerHTML = "";
+
+    chats.forEach(c => {
+      const row = document.createElement("div");
+      row.className = "chat-list-item";
+      row.dataset.chatId = c.id;
+
+      const btn = document.createElement("button");
+      btn.className = "menu-btn chat-open-btn";
+      btn.textContent = c.title;
+
+      const menu = document.createElement("div");
+      menu.className = "chat-context-menu";
+      menu.hidden = true;
+
+      const deleteOption = document.createElement("button");
+      deleteOption.className = "chat-delete-option";
+      deleteOption.textContent = "Delete";
+
+      const confirmBox = document.createElement("div");
+      confirmBox.className = "chat-confirm";
+      confirmBox.hidden = true;
+
+      const confirmText = document.createElement("div");
+      confirmText.className = "chat-confirm-text";
+      confirmText.textContent = "Are you sure you want to delete this chat?";
+
+      const actions = document.createElement("div");
+      actions.className = "chat-confirm-actions";
+
+      const yesBtn = document.createElement("button");
+      yesBtn.className = "chat-confirm-yes";
+      yesBtn.textContent = "Yes, delete";
+
+      const cancelBtn = document.createElement("button");
+      cancelBtn.className = "chat-confirm-cancel";
+      cancelBtn.textContent = "Cancel";
+
+      let pressTimer = null;
+      let longPressed = false;
+      let pointerStartX = 0;
+      let pointerStartY = 0;
+
+      function stopPress() {
+        clearTimeout(pressTimer);
+      }
+
+      btn.addEventListener("pointerdown", e => {
+        longPressed = false;
+        pointerStartX = e.clientX;
+        pointerStartY = e.clientY;
+
+        pressTimer = setTimeout(() => {
+          longPressed = true;
+
+          document.querySelectorAll(
+            ".chat-context-menu, .chat-confirm"
+          ).forEach(el => el.hidden = true);
+
+          menu.hidden = false;
+        }, 500);
+      });
+
+      btn.addEventListener("pointermove", e => {
+        const dx = Math.abs(e.clientX - pointerStartX);
+        const dy = Math.abs(e.clientY - pointerStartY);
+
+        if (dx > 12 || dy > 12) stopPress();
+      });
+
+      btn.addEventListener("pointerup", stopPress);
+      btn.addEventListener("pointerleave", stopPress);
+
+      btn.addEventListener("pointercancel", () => {
+        stopPress();
+        longPressed = false;
+      });
+
+      btn.addEventListener("contextmenu", e => e.preventDefault());
+
+      btn.addEventListener("click", e => {
+        if (longPressed) {
+          e.preventDefault();
+          e.stopPropagation();
+          longPressed = false;
+          return;
+        }
+
+        loadChat(c.id);
+      });
+
+      deleteOption.addEventListener("click", e => {
+        e.stopPropagation();
+        menu.hidden = true;
+        confirmBox.hidden = false;
+      });
+
+      cancelBtn.addEventListener("click", e => {
+        e.stopPropagation();
+        confirmBox.hidden = true;
+      });
+
+      yesBtn.addEventListener("click", e => {
+        e.stopPropagation();
+        confirmDeleteChat(c.id);
+      });
+
+      actions.append(yesBtn, cancelBtn);
+      confirmBox.append(confirmText, actions);
+      menu.append(deleteOption);
+      row.append(btn, menu, confirmBox);
+      list.appendChild(row);
+    });
+
+  } catch (err) {
+    console.error("Chat list error:", err);
+  }
 }
+
+/* Delete chat from backend */
+async function confirmDeleteChat(chatId) {
+  try {
+    const res = await fetch(
+      WORKER_URL + "/api/chats/" + encodeURIComponent(chatId),
+      {
+        method: "DELETE",
+        headers: {
+          "Authorization": `Bearer ${token}`
+        }
+      }
+    );
+
+    if (!res.ok) {
+      throw new Error("Delete request failed: " + res.status);
+    }
+
+    if (currentChatId === chatId) {
+      currentChatId = null;
+      history = [];
+      chat.innerHTML = "";
+    }
+
+    await loadChatList();
+
+  } catch (err) {
+    console.error("Delete error:", err);
+    alert("Could not delete this chat. Please try again.");
+  }
+}
+
+/* Close menus when tapping outside */
+document.addEventListener("click", e => {
+  if (!e.target.closest(".chat-list-item")) {
+    document.querySelectorAll(
+      ".chat-context-menu, .chat-confirm"
+    ).forEach(el => el.hidden = true);
+  }
+});
 
 async function loadChat(chatId) {
   currentChatId = chatId;
@@ -520,15 +757,18 @@ async function loadChat(chatId) {
   const res = await fetch(`${WORKER_URL}/api/chats/${chatId}`, {
     headers: { "Authorization": `Bearer ${token}` }
   });
+
   const msgs = await res.json();
 
   msgs.forEach(m => {
     history.push({ role: m.role, content: m.content });
+
     const div = document.createElement("div");
     div.className = `bubble ${m.role === "user" ? "user" : "ai"}`;
     div.innerHTML = `<b>${m.role === "user" ? "You" : "AI"}:</b> ${m.content}`;
     chat.appendChild(div);
   });
+
   scrollChat();
   toggleMenu();
 }
@@ -591,8 +831,8 @@ async function send() {
 
     const data = await res.json();
     clearInterval(thinkingInterval);
-    thinkingDiv.innerHTML = `<b>AI:</b> ${data.reply}`;
 
+    thinkingDiv.innerHTML = `<b>AI:</b> ${data.reply}`;
     history.push({ role: "assistant", content: data.reply });
 
     if (!currentChatId && data.chatId) {
@@ -601,6 +841,7 @@ async function send() {
     }
 
     scrollChat();
+
   } catch (err) {
     clearInterval(thinkingInterval);
     thinkingDiv.innerHTML = "<b>AI:</b> Connection error";
